@@ -33,6 +33,7 @@ import 'package:smartble_parent/features/parent/presentation/pages/main_shell.da
 import 'package:smartble_parent/features/parent/presentation/pages/onboarding_page.dart';
 import 'package:smartble_parent/features/parent/presentation/pages/otp_page.dart';
 import 'package:smartble_parent/features/parent/presentation/pages/personal_data_page.dart';
+import 'package:smartble_parent/features/parent/presentation/pages/remove_child_page.dart';
 import 'package:smartble_parent/features/parent/presentation/pages/register_phone_page.dart';
 import 'package:smartble_parent/features/parent/presentation/pages/reset_password_page.dart';
 import 'package:smartble_parent/features/parent/presentation/pages/schedule_page.dart';
@@ -106,6 +107,7 @@ void main() {
     '32_E9_share': const ShareAppPage(),
     '33_E10_delete': const DeleteAccountPage(),
     '34_F1_stats': const StatsPage(),
+    '35_E11_remove_child': const RemoveChildPage(),
   };
 
   screens.forEach((name, page) {

@@ -33,6 +33,7 @@ import '../features/parent/domain/usecases/get_me_use_case.dart';
 import '../features/parent/domain/usecases/get_notification_settings_use_case.dart';
 import '../features/parent/domain/usecases/get_notifications_use_case.dart';
 import '../features/parent/domain/usecases/get_schedule_use_case.dart';
+import '../features/parent/domain/usecases/get_removal_form_use_case.dart';
 import '../features/parent/domain/usecases/get_school_use_case.dart';
 import '../features/parent/domain/usecases/get_static_page_use_case.dart';
 import '../features/parent/domain/usecases/get_stats_use_case.dart';
@@ -47,7 +48,9 @@ import '../features/parent/domain/usecases/respond_to_action_use_case.dart';
 import '../features/parent/domain/usecases/save_health_use_case.dart';
 import '../features/parent/domain/usecases/save_notification_settings_use_case.dart';
 import '../features/parent/domain/usecases/submit_excuse_use_case.dart';
+import '../features/parent/domain/usecases/submit_removal_use_case.dart';
 import '../features/parent/domain/usecases/update_profile_use_case.dart';
+import '../features/parent/domain/usecases/withdraw_removal_use_case.dart';
 import '../features/parent/domain/usecases/verify_otp_use_case.dart';
 import '../features/parent/presentation/bloc/actions/actions_bloc.dart';
 import '../features/parent/presentation/bloc/attendance/attendance_bloc.dart';
@@ -61,6 +64,7 @@ import '../features/parent/presentation/bloc/health/health_bloc.dart';
 import '../features/parent/presentation/bloc/home/home_bloc.dart';
 import '../features/parent/presentation/bloc/notifications/notifications_bloc.dart';
 import '../features/parent/presentation/bloc/profile/profile_bloc.dart';
+import '../features/parent/presentation/bloc/removal/removal_bloc.dart';
 import '../features/parent/presentation/bloc/schedule/schedule_bloc.dart';
 import '../features/parent/presentation/bloc/settings/settings_bloc.dart';
 import '../features/parent/presentation/bloc/stats/stats_bloc.dart';
@@ -135,6 +139,9 @@ Future<void> init() async {
   sl.registerLazySingleton(() => GetSupportUseCase(repo: sl(), db: sl()));
   sl.registerLazySingleton(() => GetFaqUseCase(repo: sl(), db: sl()));
   sl.registerLazySingleton(() => GetStaticPageUseCase(repo: sl(), db: sl()));
+  sl.registerLazySingleton(() => GetRemovalFormUseCase(repo: sl(), db: sl()));
+  sl.registerLazySingleton(() => SubmitRemovalUseCase(repo: sl(), db: sl()));
+  sl.registerLazySingleton(() => WithdrawRemovalUseCase(repo: sl(), db: sl()));
 
   // ─── البلوكات ────────────────────────────────────────────────────────────
   // `factory` لا `singleton`: كل فتح للشاشة يبدأ من حالة نظيفة، وإغلاقها
@@ -164,6 +171,11 @@ Future<void> init() async {
         submitExcuseUseCase: sl(),
       ));
   sl.registerFactory(() => BehaviorBloc(getBehaviorUseCase: sl()));
+  sl.registerFactory(() => RemovalBloc(
+        getRemovalFormUseCase: sl(),
+        submitRemovalUseCase: sl(),
+        withdrawRemovalUseCase: sl(),
+      ));
   sl.registerFactory(() => StatsBloc(getStatsUseCase: sl()));
   sl.registerFactory(() => HealthBloc(
         getHealthUseCase: sl(),

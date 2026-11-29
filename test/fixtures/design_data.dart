@@ -10,6 +10,7 @@ import 'package:smartble_parent/features/parent/data/models/home_model.dart';
 import 'package:smartble_parent/features/parent/data/models/notification_model.dart';
 import 'package:smartble_parent/features/parent/data/models/parent_model.dart';
 import 'package:smartble_parent/features/parent/data/models/schedule_model.dart';
+import 'package:smartble_parent/features/parent/data/models/removal_model.dart';
 import 'package:smartble_parent/features/parent/data/models/school_model.dart';
 import 'package:smartble_parent/features/parent/data/models/stats_model.dart';
 import 'package:smartble_parent/features/parent/data/models/student_model.dart';
@@ -66,6 +67,47 @@ class DesignData {
       unexcusedAbsences: 1,
     ),
   ];
+
+  // ─── هـ11 إزالة ابن من مدرسة ─────────────────────────────────────────────
+
+  /// ابنٌ ظهر عند مدرستين بعد انتقاله هو ما تُبنى عليه الشاشة: الأول مكرّرٌ
+  /// بمدرسةٍ تركها، والثاني له طلبٌ ينتظر قرار مدرسته.
+  static RemovalForm get removalForm => RemovalForm(
+        reasons: const [
+          RemovalReason(key: 'transferred', label: 'انتقل الطالب إلى مدرسة أخرى'),
+          RemovalReason(key: 'graduated', label: 'أنهى الدراسة في هذه المدرسة'),
+          RemovalReason(key: 'not_mine', label: 'ليس ابني — ربطٌ خاطئ بالرقم'),
+          RemovalReason(key: 'duplicate', label: 'سجلٌّ مكرّر للابن نفسه'),
+          RemovalReason(key: 'other', label: 'سبب آخر'),
+        ],
+        children: [
+          const RemovalCandidate(
+            student: Student(
+              id: 's1-old',
+              name: 'عبدالرحمن محمد الحربي',
+              shortName: 'عبدالرحمن',
+              grade: 'الصف الأول متوسط',
+              section: 'فصل 2',
+              school: 'متوسطة الفيصلية',
+            ),
+            duplicate: true,
+          ),
+          RemovalCandidate(
+            student: students[1],
+            duplicate: false,
+            request: const RemovalRequest(
+              id: 'r1',
+              status: 'pending',
+              statusLabel: 'قيد المراجعة',
+              reasonLabel: 'انتقل الطالب إلى مدرسة أخرى',
+              note: 'انتقلت إلى مدرسة أخرى هذا الفصل',
+              reviewedNote: '',
+              created: '1447/5/12',
+            ),
+          ),
+          RemovalCandidate(student: students[2], duplicate: false),
+        ],
+      );
 
   // ─── B1 الرئيسية ─────────────────────────────────────────────────────────
   static HomeSummary home(String studentId) {

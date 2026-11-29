@@ -195,3 +195,26 @@ class StatsFilterEntity extends BaseEntity {
         'period': periodKey,
       };
 }
+
+/// طلبُ إزالة ابن من مدرسة (شاشة هـ١١).
+///
+/// السبب مفتاحٌ نصّيّ لا `enum`: الأسباب تصل من الخادم مع الشاشة
+/// (`REASON_CHOICES`)، فتُرسل كما وصلت.
+class RemovalRequestEntity extends BaseEntity {
+  const RemovalRequestEntity({
+    required this.studentId,
+    required this.reason,
+    this.note = '',
+  });
+
+  final String studentId;
+  final String reason;
+  final String note;
+
+  @override
+  Map<String, dynamic> toJson() => {
+        'student': studentId,
+        'reason': reason,
+        'note': note,
+      };
+}

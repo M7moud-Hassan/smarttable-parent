@@ -15,6 +15,7 @@ import 'package:smartble_parent/features/parent/data/models/health_model.dart';
 import 'package:smartble_parent/features/parent/data/models/home_model.dart';
 import 'package:smartble_parent/features/parent/data/models/notification_model.dart';
 import 'package:smartble_parent/features/parent/data/models/parent_model.dart';
+import 'package:smartble_parent/features/parent/data/models/removal_model.dart';
 import 'package:smartble_parent/features/parent/data/models/schedule_model.dart';
 import 'package:smartble_parent/features/parent/data/models/school_model.dart';
 import 'package:smartble_parent/features/parent/data/models/stats_model.dart';
@@ -285,6 +286,41 @@ class DbFake implements Db {
   @override
   Future<StudentStats> Function(StatsFilterEntity) get stats =>
       (entity) => _delayed(DesignData.stats(entity.periodKey));
+
+  // ─── هـ11 إزالة ابن من مدرسة ─────────────────────────────────────────────
+
+  @override
+  Future<RemovalForm> Function() get removalForm =>
+      () => _delayed(DesignData.removalForm);
+
+  @override
+  Future<RemovalRequest> Function(RemovalRequestEntity) get submitRemoval =>
+      (entity) async {
+        if (entity.reason.isEmpty) {
+          throw ValidationException('اختر سبب الطلب.');
+        }
+        return _delayed(RemovalRequest(
+          id: 'r-new',
+          status: 'pending',
+          statusLabel: 'قيد المراجعة',
+          reasonLabel: entity.reason,
+          note: entity.note,
+          reviewedNote: '',
+          created: '1447/5/12',
+        ));
+      };
+
+  @override
+  Future<RemovalRequest> Function(IdEntity) get withdrawRemoval =>
+      (entity) => _delayed(RemovalRequest(
+            id: entity.id,
+            status: 'cancelled',
+            statusLabel: 'سحبه وليّ الأمر',
+            reasonLabel: '',
+            note: '',
+            reviewedNote: '',
+            created: '1447/5/12',
+          ));
 
   /// القاعدة نفسها التي في الخادم (`parent_api/utils.py: parse_phone`):
   /// أيّ دولةٍ بمفتاحها، والسعوديّ وحده يلزمه شكله المعروف. كان الشرط

@@ -17,6 +17,7 @@ import '../models/health_model.dart';
 import '../models/home_model.dart';
 import '../models/notification_model.dart';
 import '../models/parent_model.dart';
+import '../models/removal_model.dart';
 import '../models/schedule_model.dart';
 import '../models/school_model.dart';
 import '../models/stats_model.dart';
@@ -453,6 +454,39 @@ class DbRemote implements Db {
           'GET',
           'stats/',
           query: {..._student(entity.studentId), 'period': entity.periodKey},
+        ));
+      };
+
+  // ─── إزالة ابن من مدرسة ──────────────────────────────────────────────────
+
+  @override
+  Future<RemovalForm> Function() get removalForm => () async {
+        return RemovalForm.fromJson(
+          await _object('GET', 'removal-requests/'),
+        );
+      };
+
+  @override
+  Future<RemovalRequest> Function(RemovalRequestEntity) get submitRemoval =>
+      (entity) async {
+        if (entity.studentId.isEmpty) {
+          throw ValidationException('اختر الابن الذي تريد إزالته.');
+        }
+        if (entity.reason.isEmpty) {
+          throw ValidationException('اختر سبب الطلب.');
+        }
+        return RemovalRequest.fromJson(await _object(
+          'POST',
+          'removal-requests/',
+          body: entity.toJson(),
+        ));
+      };
+
+  @override
+  Future<RemovalRequest> Function(IdEntity) get withdrawRemoval => (entity) async {
+        return RemovalRequest.fromJson(await _object(
+          'POST',
+          'removal-requests/${entity.id}/withdraw/',
         ));
       };
 

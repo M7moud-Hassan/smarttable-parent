@@ -61,6 +61,7 @@ class AppIcons {
   static const IconData privacy = Icons.privacy_tip_outlined;
   static const IconData terms = Icons.description_outlined;
   static const IconData share = Icons.share_outlined;
+  static const IconData removeChild = Icons.person_remove_outlined;
   static const IconData deleteAccount = Icons.delete_outline;
   static const IconData logout = Icons.logout;
 

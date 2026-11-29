@@ -22,6 +22,7 @@ import 'faq_page.dart';
 import 'language_page.dart';
 import 'login_page.dart';
 import 'personal_data_page.dart';
+import 'remove_child_page.dart';
 import 'select_student_page.dart';
 import 'share_app_page.dart';
 import 'static_content_page.dart';
@@ -143,6 +144,8 @@ class AccountPage extends StatelessWidget {
       _Link(AppIcons.terms, AppText.termsTitle,
           () => AppUtils.go(const StaticContentPage.terms())),
       _Link(AppIcons.share, AppText.shareTitle, () => AppUtils.go(const ShareAppPage())),
+      _Link(AppIcons.removeChild, AppText.removeChildTitle,
+          () => AppUtils.go(const RemoveChildPage())),
       _Link(AppIcons.deleteAccount, AppText.deleteAccountTitle,
           () => AppUtils.go(const DeleteAccountPage()),
           danger: true),

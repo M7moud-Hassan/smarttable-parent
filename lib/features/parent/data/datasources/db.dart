@@ -10,6 +10,7 @@ import '../models/health_model.dart';
 import '../models/home_model.dart';
 import '../models/notification_model.dart';
 import '../models/parent_model.dart';
+import '../models/removal_model.dart';
 import '../models/schedule_model.dart';
 import '../models/school_model.dart';
 import '../models/stats_model.dart';
@@ -62,6 +63,11 @@ abstract class Db {
   Future<List<AdminAction>> Function(StudentEntity) get adminActions;
   Future<bool> Function(ActionResponseEntity) get respondToAction;
   Future<StudentStats> Function(StatsFilterEntity) get stats;
+
+  // ─── إزالة ابن من مدرسة ──────────────────────────────────────────────────
+  Future<RemovalForm> Function() get removalForm;
+  Future<RemovalRequest> Function(RemovalRequestEntity) get submitRemoval;
+  Future<RemovalRequest> Function(IdEntity) get withdrawRemoval;
 
   // ─── محتوى ثابت ──────────────────────────────────────────────────────────
   Future<SchoolInfo> Function(StudentEntity) get school;

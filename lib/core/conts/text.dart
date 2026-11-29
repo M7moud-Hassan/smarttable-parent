@@ -469,4 +469,26 @@ class AppText {
   static String get statsTwoDays => 'statsTwoDays'.tr();
   static String get statsFewDays => 'statsFewDays'.tr();
   static String get statsManyDays => 'statsManyDays'.tr();
+
+  // ─── إزالة ابن من مدرسة ────────────────────────────────────────────────
+  static String get removeChildTitle => 'removeChildTitle'.tr();
+  static String get removeChildHeading => 'removeChildHeading'.tr();
+  static String get removeChildIntro => 'removeChildIntro'.tr();
+  static String get removeChildPickChild => 'removeChildPickChild'.tr();
+  static String get removeChildPickReason => 'removeChildPickReason'.tr();
+  static String get removeChildNote => 'removeChildNote'.tr();
+  static String get removeChildNoteHint => 'removeChildNoteHint'.tr();
+  static String get removeChildNoteRequired => 'removeChildNoteRequired'.tr();
+  static String get removeChildDuplicate => 'removeChildDuplicate'.tr();
+  static String get removeChildSubmit => 'removeChildSubmit'.tr();
+  static String get removeChildWithdraw => 'removeChildWithdraw'.tr();
+  static String get removeChildSent => 'removeChildSent'.tr();
+  static String get removeChildWithdrawn => 'removeChildWithdrawn'.tr();
+  static String get removeChildPendingHint => 'removeChildPendingHint'.tr();
+  static String get removeChildSchoolNote => 'removeChildSchoolNote'.tr();
+  static String get removeChildConfirmTitle => 'removeChildConfirmTitle'.tr();
+  static String get removeChildConfirmBody => 'removeChildConfirmBody'.tr();
+  static String get removeChildOnlyChildWarning => 'removeChildOnlyChildWarning'.tr();
+  static String get removeChildFooterHint => 'removeChildFooterHint'.tr();
+  static String get removeChildEmpty => 'removeChildEmpty'.tr();
 }
