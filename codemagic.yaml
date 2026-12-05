@@ -38,7 +38,7 @@ workflows:
         distribution_type: app_store # or: ad_hoc | development | enterprise
         bundle_identifier: sa.smartble.smartbleParent
 
-      xcode: latest
+      xcode: 26.1
       # نسخة التطوير والاختبار نفسها: فرقُ نسخةٍ في Flutter يظهر في السلوك لا
       # في البناء، فلا يصحّ أن يُبنى المرفوع بغير ما جُرّب.
       flutter: "3.38.7"
