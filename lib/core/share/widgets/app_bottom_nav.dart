@@ -6,6 +6,7 @@ import '../../conts/app_text_styles.dart';
 import '../../conts/dimensions.dart';
 import '../../conts/icons.dart';
 import '../../conts/text.dart';
+import 'app_motion.dart';
 
 /// تبويبات الشريط السفلي بترتيب التصميم: الإشعارات ثم الرئيسية ثم حسابي.
 /// في RTL يقع أولها يميناً، فالإشعارات على اليمين وحسابي على اليسار.
@@ -87,22 +88,33 @@ class _Tab extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = active ? AppColors.tabActive : AppColors.textFaint;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return PressScale(
       onTap: () => onTap(tab),
+      downScale: .94,
       child: SizedBox(
         width: 55.w,
         height: Dimensions.bottomBarHeight,
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
-            // المؤشّر يلتصق بالحافة العليا للشريط لا بالأيقونة.
-            Container(
-              width: 36.w,
-              height: 4.h,
-              decoration: BoxDecoration(
-                color: active ? AppColors.tabActive : Colors.transparent,
-                borderRadius: BorderRadius.vertical(bottom: Radius.circular(10.r)),
+            // المؤشّر يلتصق بالحافة العليا للشريط لا بالأيقونة — يظهر
+            // بانزلاق من الأعلى عند التفعيل.
+            AnimatedSlide(
+              offset: active ? Offset.zero : const Offset(0, -1),
+              duration: AppMotion.normal,
+              curve: Curves.easeOutCubic,
+              child: AnimatedOpacity(
+                opacity: active ? 1 : 0,
+                duration: AppMotion.normal,
+                child: Container(
+                  width: 36.w,
+                  height: 4.h,
+                  decoration: BoxDecoration(
+                    color: AppColors.tabActive,
+                    borderRadius:
+                        BorderRadius.vertical(bottom: Radius.circular(10.r)),
+                  ),
+                ),
               ),
             ),
             Align(
@@ -115,7 +127,17 @@ class _Tab extends StatelessWidget {
                     Stack(
                       clipBehavior: Clip.none,
                       children: [
-                        Icon(icon, size: 24.sp, color: color),
+                        // التكبير يختفي تماماً تحت تقليل الحركة كي تبقى
+                        // اللقطة الذهبية هي التصميم نفسه.
+                        AnimatedScale(
+                          scale:
+                              active && !AppMotion.reduce(context) ? 1.08 : 1,
+                          duration: AppMotion.reduce(context)
+                              ? Duration.zero
+                              : AppMotion.normal,
+                          curve: Curves.easeOutCubic,
+                          child: Icon(icon, size: 24.sp, color: color),
+                        ),
                         if (dot)
                           Positioned(
                             top: -1.h,
@@ -132,7 +154,8 @@ class _Tab extends StatelessWidget {
                       ],
                     ),
                     SizedBox(height: 6.h),
-                    Text(label, style: AppTextStyles.tab.copyWith(color: color)),
+                    Text(label,
+                        style: AppTextStyles.tab.copyWith(color: color)),
                   ],
                 ),
               ),

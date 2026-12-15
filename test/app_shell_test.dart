@@ -75,6 +75,9 @@ void main() {
     await tester.enterText(find.byType(TextField).first, '0551234567');
     await tester.pumpAndSettle();
     await _tap(tester, find.text(AppText.sendOtp));
+    // `DbFake` ينتظر 350ms محاكاةً للشبكة؛ و`pumpAndSettle` يخرج حين لا
+    // إطارات مُجدولة فلا يُقدِّم مؤقّتاً بلا إطار. خطوةٌ صريحة تتجاوز التأخير.
+    await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
     expect(find.byType(OtpPage), findsOneWidget, reason: 'الانتقال الثاني هو موضع العطل');
 

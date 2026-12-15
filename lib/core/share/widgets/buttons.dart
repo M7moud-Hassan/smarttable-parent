@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../conts/app_colors.dart';
 import '../../conts/app_text_styles.dart';
 import '../../conts/dimensions.dart';
+import 'app_motion.dart';
 
 /// الزر الرئيسي: ارتفاع 50، زوايا 24 (pill)، نص 20/500 أبيض.
 ///
@@ -32,32 +33,35 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final active = enabled && onTap != null;
-    return SizedBox(
-      width: double.infinity,
-      height: height ?? Dimensions.buttonHeight,
-      child: Material(
-        color: active ? (color ?? AppColors.primary) : AppColors.primaryLight,
-        borderRadius: BorderRadius.circular(Dimensions.pillRadius),
-        child: InkWell(
+    return PressFeedback(
+      enabled: active,
+      child: SizedBox(
+        width: double.infinity,
+        height: height ?? Dimensions.buttonHeight,
+        child: Material(
+          color: active ? (color ?? AppColors.primary) : AppColors.primaryLight,
           borderRadius: BorderRadius.circular(Dimensions.pillRadius),
-          onTap: active ? onTap : null,
-          child: Center(
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, size: 18.sp, color: Colors.white),
-                  SizedBox(width: 10.w),
-                ],
-                Flexible(
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    style: AppTextStyles.primaryButton
-                        .copyWith(fontSize: fontSize ?? AppTextStyles.s20),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(Dimensions.pillRadius),
+            onTap: active ? onTap : null,
+            child: Center(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 18.sp, color: Colors.white),
+                    SizedBox(width: 10.w),
+                  ],
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: AppTextStyles.primaryButton
+                          .copyWith(fontSize: fontSize ?? AppTextStyles.s20),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -89,27 +93,30 @@ class OutlinedPillButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: height ?? 44.h,
-      child: Material(
-        color: background,
-        borderRadius: BorderRadius.circular(Dimensions.pillRadius),
-        child: InkWell(
+    return PressFeedback(
+      enabled: onTap != null,
+      child: SizedBox(
+        width: double.infinity,
+        height: height ?? 44.h,
+        child: Material(
+          color: background,
           borderRadius: BorderRadius.circular(Dimensions.pillRadius),
-          onTap: onTap,
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.pillRadius),
-              border: Border.all(color: borderColor),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: fontSize ?? AppTextStyles.s14,
-                fontWeight: FontWeight.w500,
-                color: textColor,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(Dimensions.pillRadius),
+            onTap: onTap,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.pillRadius),
+                border: Border.all(color: borderColor),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: fontSize ?? AppTextStyles.s14,
+                  fontWeight: FontWeight.w500,
+                  color: textColor,
+                ),
               ),
             ),
           ),
@@ -164,7 +171,8 @@ class SmallPillButton extends StatelessWidget {
                 label,
                 textAlign: TextAlign.center,
                 style: AppTextStyles.smallButton.copyWith(
-                  color: textColor ?? (filled ? Colors.white : AppColors.primaryDark),
+                  color: textColor ??
+                      (filled ? Colors.white : AppColors.primaryDark),
                 ),
               ),
             ),
@@ -172,7 +180,9 @@ class SmallPillButton extends StatelessWidget {
         ),
       ),
     );
-    return expand ? SizedBox(width: double.infinity, child: button) : button;
+    final expanded =
+        expand ? SizedBox(width: double.infinity, child: button) : button;
+    return PressFeedback(enabled: onTap != null, child: expanded);
   }
 }
 

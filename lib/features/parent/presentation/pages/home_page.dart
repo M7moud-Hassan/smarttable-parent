@@ -176,16 +176,16 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                                     if (state is HomeLoading ||
                                         state is HomeInitial) {
                                       return Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 80.h),
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 80.h),
                                         child: const Center(
                                             child: CircularProgressIndicator()),
                                       );
                                     }
                                     if (state is HomeFailureState) {
                                       return Padding(
-                                        padding:
-                                            EdgeInsets.symmetric(vertical: 40.h),
+                                        padding: EdgeInsets.symmetric(
+                                            vertical: 40.h),
                                         child: Center(
                                           child: Text(
                                             state.failure.message,
@@ -231,8 +231,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           padding: horizontal.copyWith(top: 20.h),
           child: SectionTitle(
             'اختر الطالب (${students.length})',
-            trailing: Text(AppText.swipeToSwitch,
-                style: AppTextStyles.captionFaint),
+            trailing:
+                Text(AppText.swipeToSwitch, style: AppTextStyles.captionFaint),
           ),
         ),
         SizedBox(height: 12.h),
@@ -392,12 +392,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           ),
           itemBuilder: (_, index) => ServiceTile(
             card: grid[index],
+            index: index,
             onTap: () => _open(grid[index].service),
           ),
         ),
         if (wide != null) ...[
           SizedBox(height: 16.h),
-          WideServiceTile(card: wide, onTap: () => _open(wide.service)),
+          WideServiceTile(
+              card: wide, index: grid.length, onTap: () => _open(wide.service)),
         ],
       ],
     );

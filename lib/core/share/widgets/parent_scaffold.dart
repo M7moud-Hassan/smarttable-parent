@@ -6,6 +6,7 @@ import '../../conts/dimensions.dart';
 import '../../utils/responsive.dart';
 import 'app_bottom_nav.dart';
 import 'app_header.dart';
+import 'app_motion.dart';
 import 'sidebar.dart';
 
 /// الهيكل المشترك لكل شاشات التطبيق.
@@ -66,21 +67,48 @@ class ParentScaffold extends StatelessWidget {
     final content = Column(
       children: [
         if (customHeader != null)
-          customHeader!
+          AppEntrance(
+            slide: const Offset(0, -10),
+            child: customHeader!,
+          )
         else if (title != null)
-          ScreenHeader(
-            title: title!,
-            onBack: onBack,
-            showAvatar: showAvatarInHeader,
-            trailing: headerTrailing,
+          AppEntrance(
+            slide: const Offset(0, -10),
+            child: ScreenHeader(
+              title: title!,
+              onBack: onBack,
+              showAvatar: showAvatarInHeader,
+              trailing: headerTrailing,
+            ),
           ),
-        Expanded(child: _body()),
+        Expanded(
+          child: AppEntrance(
+            delay: const Duration(milliseconds: 40),
+            duration: AppMotion.slow,
+            child: _body(),
+          ),
+        ),
         if (bottom != null) bottom!,
-        if (showBottomNav && !isTablet)
+        if (showBottomNav && !isTablet && AppMotion.reduce(context))
           AppBottomNav(
             current: currentTab,
             onSelect: onTabSelected ?? (_) {},
             hasUnreadNotifications: hasUnreadNotifications,
+          )
+        else if (showBottomNav && !isTablet)
+          TweenAnimationBuilder<double>(
+            tween: Tween<double>(begin: 1, end: 0),
+            duration: const Duration(milliseconds: 420),
+            curve: Curves.easeOutCubic,
+            builder: (context, v, child) => Transform.translate(
+              offset: Offset(0, 24 * v),
+              child: Opacity(opacity: (1 - v).clamp(0, 1), child: child),
+            ),
+            child: AppBottomNav(
+              current: currentTab,
+              onSelect: onTabSelected ?? (_) {},
+              hasUnreadNotifications: hasUnreadNotifications,
+            ),
           ),
       ],
     );

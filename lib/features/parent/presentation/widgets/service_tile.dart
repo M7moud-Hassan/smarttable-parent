@@ -5,6 +5,7 @@ import '../../../../core/conts/app_colors.dart';
 import '../../../../core/conts/app_text_styles.dart';
 import '../../../../core/conts/icons.dart';
 import '../../../../core/share/widgets/app_card.dart';
+import '../../../../core/share/widgets/app_motion.dart';
 import '../../data/models/home_model.dart';
 
 /// لون وأيقونة كل خدمة كما في شبكة الرئيسية — كلٌّ بلونه لا بلون واحد.
@@ -38,16 +39,19 @@ class ServiceStyle {
 
 /// بطاقة خدمة في الشبكة: الأيقونة أعلى اليمين ثم العنوان ثم العدّاد.
 class ServiceTile extends StatelessWidget {
-  const ServiceTile({super.key, required this.card, required this.onTap});
+  const ServiceTile(
+      {super.key, required this.card, required this.onTap, this.index = 0});
 
   final ServiceCard card;
   final VoidCallback onTap;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
     final style = ServiceStyle.of(card.service);
     return AppCard(
       onTap: onTap,
+      entranceDelay: AppMotion.stagger(index),
       child: Column(
         // الأيقونة والنصّ في جهة البدء — اليمين في الواجهة العربية.
         //
@@ -81,16 +85,19 @@ class ServiceTile extends StatelessWidget {
 
 /// بطاقة الخدمة العريضة التي تشغل الصفّ كاملاً — «الحالة الصحية» في التصميم.
 class WideServiceTile extends StatelessWidget {
-  const WideServiceTile({super.key, required this.card, required this.onTap});
+  const WideServiceTile(
+      {super.key, required this.card, required this.onTap, this.index = 0});
 
   final ServiceCard card;
   final VoidCallback onTap;
+  final int index;
 
   @override
   Widget build(BuildContext context) {
     final style = ServiceStyle.of(card.service);
     return AppCard(
       onTap: onTap,
+      entranceDelay: AppMotion.stagger(index),
       child: Row(
         children: [
           IconTile(

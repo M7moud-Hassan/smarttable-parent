@@ -166,15 +166,28 @@ class _Harness extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // أبعاد السطح الحالية من `View` — انظر تعليق `MediaQuery` أدناه.
+    final view = View.of(context);
     return ScreenUtilInit(
       designSize: tablet ? const Size(834, 1108) : const Size(375, 812),
       minTextAdapt: true,
       splitScreenMode: true,
-      child: MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: ThemeApp.lightTheme,
-        locale: const Locale('ar', 'SA'),
-        home: Directionality(textDirection: TextDirection.rtl, child: child),
+      child: MediaQuery(
+        // لقطات ذهبية عند الحالة النهائية: الدخولات المتدرّجة تُستنفد
+        // فوراً، فلا تُلتقط شاشةٌ في منتصف الحركة. ومع تقليل الحركة
+        // يُظهر `AppEntrance` الابن كما هو، وتبقى اللقطة هي التصميم.
+        //
+        // `MediaQueryData()` الفارغ كان آمناً قبل هذا (لا أحد يقرأ
+        // الحجم منه)، لكن `Responsive.isTablet` يقرأ `sizeOf` مباشرة:
+        // بحجم صفر يصير التابلت جوالاً وتنكسر اللقطة العريضة. فتُمرَّر
+        // أبعاد السطح الحالية كما هي مع `disableAnimations` وحده المبدَّل.
+        data: MediaQueryData.fromView(view).copyWith(disableAnimations: true),
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: ThemeApp.lightTheme,
+          locale: const Locale('ar', 'SA'),
+          home: Directionality(textDirection: TextDirection.rtl, child: child),
+        ),
       ),
     );
   }

@@ -11,6 +11,7 @@ import '../../conts/icons.dart';
 import '../../conts/text.dart';
 import '../../utils/app_utils.dart';
 import 'app_bottom_nav.dart';
+import 'app_motion.dart';
 import 'parent_avatar.dart';
 import 'student_avatar.dart';
 
@@ -61,8 +62,10 @@ class ParentSidebar extends StatelessWidget {
                   const Divider(color: AppColors.sidebarBorder, height: 1),
                   SizedBox(height: 16.h),
                   _navItem(ParentTab.home, AppIcons.home, AppText.home),
-                  _navItem(ParentTab.notifications, AppIcons.bell, AppText.notifications),
-                  _navItem(ParentTab.account, AppIcons.account, AppText.account),
+                  _navItem(ParentTab.notifications, AppIcons.bell,
+                      AppText.notifications),
+                  _navItem(
+                      ParentTab.account, AppIcons.account, AppText.account),
                 ],
               ),
             ),
@@ -70,8 +73,8 @@ class ParentSidebar extends StatelessWidget {
           Text(
             'الإصدار ${AppConstants.version}',
             textAlign: TextAlign.center,
-            style:
-                TextStyle(fontSize: AppTextStyles.s9, color: AppColors.textPlaceholder),
+            style: TextStyle(
+                fontSize: AppTextStyles.s9, color: AppColors.textPlaceholder),
           ),
         ],
       ),
@@ -88,7 +91,8 @@ class ParentSidebar extends StatelessWidget {
               borderRadius: BorderRadius.circular(8.r),
             ),
             alignment: Alignment.center,
-            child: Icon(AppIcons.school, size: 20.sp, color: AppColors.primaryDark),
+            child: Icon(AppIcons.school,
+                size: 20.sp, color: AppColors.primaryDark),
           ),
           SizedBox(width: 10.w),
           Column(
@@ -143,7 +147,8 @@ class ParentSidebar extends StatelessWidget {
 
   Widget _studentRow(Student student) {
     final selected = AppUtils.selectedStudent?.id == student.id;
-    return Material(
+    return PressFeedback(
+        child: Material(
       color: selected ? AppColors.primarySoft : Colors.transparent,
       borderRadius: BorderRadius.circular(Dimensions.cardRadius),
       child: InkWell(
@@ -180,7 +185,8 @@ class ParentSidebar extends StatelessWidget {
                       style: TextStyle(
                         fontSize: AppTextStyles.s12,
                         fontWeight: FontWeight.w600,
-                        color: selected ? AppColors.primaryDark : AppColors.text,
+                        color:
+                            selected ? AppColors.primaryDark : AppColors.text,
                       ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
@@ -202,43 +208,50 @@ class ParentSidebar extends StatelessWidget {
           ),
         ),
       ),
-    );
+    ));
   }
 
   Widget _navItem(ParentTab tab, IconData icon, String label) {
     final active = current == tab;
     return Padding(
-      padding: EdgeInsets.only(bottom: 6.h),
-      child: Material(
-        color: active ? AppColors.primarySoft : Colors.transparent,
-        borderRadius: BorderRadius.circular(Dimensions.cardRadius),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(Dimensions.cardRadius),
-          onTap: () => onSelect(tab),
-          child: Container(
-            height: 44.h,
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
-            child: Row(
-              children: [
-                Icon(icon,
-                    size: 20.sp,
-                    color: active ? AppColors.primaryDark : const Color(0xFF6B6B6B)),
-                SizedBox(width: 10.w),
-                Expanded(
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: AppTextStyles.s13,
-                      fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-                      color: active ? AppColors.primaryDark : const Color(0xFF6B6B6B),
+        padding: EdgeInsets.only(bottom: 6.h),
+        child: PressFeedback(
+          enabled: !active,
+          child: Material(
+            color: active ? AppColors.primarySoft : Colors.transparent,
+            borderRadius: BorderRadius.circular(Dimensions.cardRadius),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(Dimensions.cardRadius),
+              onTap: () => onSelect(tab),
+              child: Container(
+                height: 44.h,
+                padding: EdgeInsets.symmetric(horizontal: 12.w),
+                child: Row(
+                  children: [
+                    Icon(icon,
+                        size: 20.sp,
+                        color: active
+                            ? AppColors.primaryDark
+                            : const Color(0xFF6B6B6B)),
+                    SizedBox(width: 10.w),
+                    Expanded(
+                      child: Text(
+                        label,
+                        style: TextStyle(
+                          fontSize: AppTextStyles.s13,
+                          fontWeight:
+                              active ? FontWeight.w600 : FontWeight.w400,
+                          color: active
+                              ? AppColors.primaryDark
+                              : const Color(0xFF6B6B6B),
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
-        ),
-      ),
-    );
+        ));
   }
 }

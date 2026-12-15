@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/share/widgets/app_bottom_nav.dart';
+import '../../../../core/share/widgets/app_motion.dart';
 import '../../../../core/utils/app_utils.dart';
 import '../../../../injections/injection_main.dart';
 import '../bloc/notifications/notifications_bloc.dart';
@@ -22,7 +23,8 @@ class MainShell extends StatefulWidget {
 
   /// يفتح تبويباً من شاشة داخلية: الشاشات الداخلية تعرض الشريط السفلي نفسه،
   /// وضغط تبويب منه يعود إلى الحاضنة عليه لا يفتح نسخة ثانية فوقها.
-  static void openTab(ParentTab tab) => AppUtils.goAndReplace(MainShell(initialTab: tab));
+  static void openTab(ParentTab tab) =>
+      AppUtils.goAndReplace(MainShell(initialTab: tab));
 
   @override
   State<MainShell> createState() => MainShellState();
@@ -36,8 +38,8 @@ class MainShellState extends State<MainShell> {
   // السفلي في كل تبويب. يُحتفَظ بهما كحقلين لا يُعاد إنشاؤهما مع كل `build`،
   // كي يمكن إعادة طلب الإشعارات عند فتح تبويبها دون فقد حالتهما الحالية.
   late final _studentsBloc = bloc<StudentsBloc>()..add(GetStudentsEvent());
-  late final _notificationsBloc =
-      bloc<NotificationsBloc>()..add(const GetNotificationsEvent());
+  late final _notificationsBloc = bloc<NotificationsBloc>()
+    ..add(const GetNotificationsEvent());
 
   /// ينقل إلى تبويب من خارج الشريط — إشعار يفتح شاشته مثلاً. وفتح تبويب
   /// الإشعارات يعيد طلبها من الخادم دومًا، فلا يبقى إشعارٌ وصل بعد آخر جلب
@@ -63,12 +65,32 @@ class MainShellState extends State<MainShell> {
         BlocProvider.value(value: _studentsBloc),
         BlocProvider.value(value: _notificationsBloc),
       ],
-      child: IndexedStack(
-        index: _tab.index,
+      child: Stack(
         children: [
-          NotificationsPage(tab: _tab, onTab: select),
-          HomePage(tab: _tab, onTab: select),
-          AccountPage(tab: _tab, onTab: select),
+          for (final (tab, page) in [
+            (
+              ParentTab.notifications,
+              NotificationsPage(tab: _tab, onTab: select)
+            ),
+            (ParentTab.home, HomePage(tab: _tab, onTab: select)),
+            (ParentTab.account, AccountPage(tab: _tab, onTab: select)),
+          ])
+            Positioned.fill(
+              child: IgnorePointer(
+                ignoring: _tab != tab,
+                child: AnimatedOpacity(
+                  opacity: _tab == tab ? 1 : 0,
+                  duration: AppMotion.normal,
+                  curve: Curves.easeOutCubic,
+                  child: AnimatedSlide(
+                    offset: _tab == tab ? Offset.zero : const Offset(0, .015),
+                    duration: AppMotion.normal,
+                    curve: Curves.easeOutCubic,
+                    child: page,
+                  ),
+                ),
+              ),
+            ),
         ],
       ),
     );

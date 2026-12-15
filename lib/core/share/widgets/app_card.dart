@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../conts/app_colors.dart';
 import '../../conts/app_text_styles.dart';
 import '../../conts/dimensions.dart';
+import 'app_motion.dart';
 
 /// البطاقة البيضاء ذات الظل `0 4px 10px rgba(0,0,0,.25)` — العنصر الأكثر
 /// تكراراً في التطبيق.
@@ -17,6 +18,8 @@ class AppCard extends StatelessWidget {
     this.onTap,
     this.borderColor,
     this.shadow = true,
+    this.animate = true,
+    this.entranceDelay = Duration.zero,
   });
 
   final Widget child;
@@ -28,6 +31,12 @@ class AppCard extends StatelessWidget {
   /// حدّ بدل الظل — بطاقات الحصص في الجدول المدرسي.
   final Color? borderColor;
   final bool shadow;
+
+  /// حركة دخول عند أول ظهور (اختياري — أغلب البطاقات تدخل مع جسم الشاشة).
+  final bool animate;
+
+  /// تأخير حركة الدخول — للترتيب المتدرّج في القوائم والشبكات.
+  final Duration entranceDelay;
 
   @override
   Widget build(BuildContext context) {
@@ -43,11 +52,17 @@ class AppCard extends StatelessWidget {
       child: child,
     );
 
-    if (onTap == null) return content;
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(borderRadius: borderRadius, onTap: onTap, child: content),
-    );
+    Widget result = content;
+    if (onTap != null) {
+      result = Material(
+        color: Colors.transparent,
+        child:
+            InkWell(borderRadius: borderRadius, onTap: onTap, child: content),
+      );
+      result = PressFeedback(child: result);
+    }
+    if (!animate) return result;
+    return AppEntrance(delay: entranceDelay, child: result);
   }
 }
 
@@ -144,7 +159,8 @@ class StatusPill extends StatelessWidget {
         widthFactor: 1,
         child: Text(
           label,
-          style: AppTextStyles.badge.copyWith(color: foreground, fontWeight: fontWeight),
+          style: AppTextStyles.badge
+              .copyWith(color: foreground, fontWeight: fontWeight),
         ),
       ),
     );
