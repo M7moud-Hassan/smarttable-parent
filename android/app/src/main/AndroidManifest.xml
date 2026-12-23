@@ -36,6 +36,135 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+
+        <!-- أيقونات المناسبات.
+             أندرويد لا يسمح بتبديل أيقونة تطبيق مثبَّت مباشرةً، فالحيلة أن
+             يكون لكل أيقونة <activity-alias> يُفعَّل ويُطفأ. والقواعد التي
+             لا يجوز كسرها:
+
+             1) لا يُحذف أيٌّ من هذه الأسماء ولا يُعاد تسميته أبدًا. الاسم
+                المُفعَّل محفوظ في نظام الجهاز لا في التطبيق، فحذفه من هنا
+                يترك من كان مفعَّلًا عنده بلا مُشغِّل: التطبيق يبقى مثبَّتًا
+                ولا يُفتح، ولا يصلحه إلا إعادة التثبيت.
+             2) .MainActivity يبقى هو المُشغِّل الافتراضي ولا يُنزع منه
+                intent-filter، كي لا يفقد من لم يفعّل الميزة (وهم الأغلبية،
+                فهي مطفأة افتراضيًا) اختصارَه على الشاشة الرئيسية.
+             3) التفعيل قبل الإطفاء دائمًا — راجع AppIconSwitcher.kt.
+
+             والاثنان الأخيران (IconBehaviorAlert وIconInactivity) ليسا
+             مناسبةً بموعد، بل تنبيهٌ يأمر به الخادم لوليّ أمرٍ بعينه
+             (AppIconNudgePolicy في اللوحة) فيبدّله IconNudgeReceiver
+             والتطبيق مغلق، ويتجاهله والتطبيق مفتوح، فالتنبيه لمن ليس
+             فيه. ويزول بعودة وليّ الأمر إلى التطبيق، إذ يحسب عندها ما ينبغي
+             أن يلبسه اليوم (AppIconService.attach). -->
+
+        <activity-alias
+            android:name=".IconHijriNewYear"
+            android:targetActivity=".MainActivity"
+            android:label="smartble P"
+            android:icon="@mipmap/launcher_icon_hijri_new_year"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconRamadan"
+            android:targetActivity=".MainActivity"
+            android:label="smartble P"
+            android:icon="@mipmap/launcher_icon_ramadan"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconEid"
+            android:targetActivity=".MainActivity"
+            android:label="smartble P"
+            android:icon="@mipmap/launcher_icon_eid"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconSchoolStart"
+            android:targetActivity=".MainActivity"
+            android:label="smartble P"
+            android:icon="@mipmap/launcher_icon_school_start"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconNationalDay"
+            android:targetActivity=".MainActivity"
+            android:label="smartble P"
+            android:icon="@mipmap/launcher_icon_national_day"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconBehaviorAlert"
+            android:targetActivity=".MainActivity"
+            android:label="smartble P"
+            android:icon="@mipmap/launcher_icon_behavior_alert"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconInactivity"
+            android:targetActivity=".MainActivity"
+            android:label="smartble P"
+            android:icon="@mipmap/launcher_icon_inactivity"
+            android:enabled="false"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <!-- يبدّل الأيقونة بأمر الخادم والتطبيق مغلق — راجع
+             IconNudgeReceiver.kt.
+
+             و`com.google.android.c2dm.intent.RECEIVE` بثٌّ ينال كلَّ مستقبِلٍ
+             معلَنٍ له في الحزمة، فهذا لا يزاحم مستقبِل إضافة الإشعارات ولا
+             يحلّ محلّه؛ كلاهما يناله. والإذن أدناه يمنع أيَّ تطبيقٍ آخر على
+             الجهاز من بثّ هذا الفعل فيبدّل أيقونتنا متى شاء — فلا يُنزع. -->
+        <receiver
+            android:name=".IconNudgeReceiver"
+            android:exported="true"
+            android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+            </intent-filter>
+        </receiver>
+
         <!-- القناة التي تستقبل إشعارات FCM حين يصل الإشعار والتطبيق مغلق،
              ويجب أن تطابق المنشأة في PushNotificationsService. وبدونها يضع
              النظام الإشعار في قناةٍ افتراضية بأهمّيةٍ دنيا: يصل بلا صوتٍ ولا

@@ -37,6 +37,12 @@ class Api {
       ? '${domain}common/app-version/'
       : '$domain/common/app-version/';
 
+  /// أيقونة اليوم — جدول المناسبات في لوحة الإدارة. مسارٌ عامّ بلا مصادقة
+  /// مثل فحص الإصدار: تُضبَط الأيقونة عند أول إطار قبل معرفة المستخدم.
+  static String get appIconToday => domain.endsWith('/')
+      ? '${domain}common/app-icon/'
+      : '$domain/common/app-icon/';
+
 
   static const Duration timeout = Duration(seconds: 30);
 }

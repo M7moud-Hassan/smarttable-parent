@@ -13,6 +13,7 @@ import 'package:logger/logger.dart' show Level;
 import 'core/conts/app_colors.dart';
 import 'core/conts/app_constants.dart';
 import 'core/conts/dimensions.dart';
+import 'core/services/app_icon_service.dart';
 import 'core/services/app_review_service.dart';
 import 'core/services/push_notifications_service.dart';
 import 'core/share/widgets/startup_error_screen.dart';
@@ -85,6 +86,26 @@ Future<void> _bootstrap() async {
     fallbackLocale: const Locale('ar', 'SA'),
     child: const ParentApp(),
   ));
+
+  // أيقونة المناسبات: مطفأة افتراضيًا، ولا تُبدَّل إلا إن اختلفت عمّا ينبغي
+  // اليوم. وموضعها بعد أول إطار لازم لا تنظيمي: على iOS لا ينجح
+  // `setAlternateIconName` إلا والتطبيق في المقدّمة، فنداؤه قبل ذلك يفشل
+  // صامتًا فتبقى الأيقونة الأصلية طوال المناسبة.
+  // و`attach` -- لا تبديلٌ مرّةً واحدة -- لأنها تراقب العودة إلى المقدّمة
+  // أيضًا، فتخلع أيقونةَ تنبيهٍ وصل أمرُها والتطبيق في الخلفية حيّ.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(_guard(
+        'أيقونة المناسبات', () async => AppIconService.instance.attach()));
+  });
+}
+
+/// عمل جانبي لا يصحّ أن يُسقط التطبيق إن فشل.
+Future<void> _guard(String what, Future<dynamic> Function() task) async {
+  try {
+    await task();
+  } catch (error, stack) {
+    AppUtils.log('تعذّر $what: $error\n$stack', levelLog: Level.error);
+  }
 }
 
 void _installErrorHandlers() {

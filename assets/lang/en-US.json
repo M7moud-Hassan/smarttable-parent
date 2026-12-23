@@ -281,5 +281,19 @@
   "removeChildConfirmBody": "The request goes to the school. If they approve, this child no longer appears in your account and you stop receiving their notifications from this school. The school records are not deleted.",
   "removeChildOnlyChildWarning": "This is your only child in the app; removing them leaves your account with none.",
   "removeChildFooterHint": "The decision is the school’s: it linked your number to the student, so it is the one that unlinks it.",
-  "removeChildEmpty": "No children in your account"
+  "removeChildEmpty": "No children in your account",
+  "occasionIcon": "Occasion app icon",
+  "occasionIconHint": "The app icon on your home screen changes during Ramadan, the two Eids, the Hijri new year, National Day and the start of the school year, then returns to the original one. Dates are set by Smartble.",
+  "occasionIconNudgeHint": "It also changes when a negative behaviour note is recorded for your child, or when a long time passes without you opening the app — a nudge that clears the next time you open it. These two are switched on by Smartble and work on Android only.",
+  "occasionIconNow": "Today's icon",
+  "occasionIconNone": "Original — no occasion today",
+  "occasionIconDefault": "Original icon",
+  "occasionIconFailed": "This device could not change the icon",
+  "occasionIconIosNote": "iOS shows an “You have changed the icon” alert on every switch. That alert comes from iOS and cannot be turned off.",
+  "occasionIconAndroidNote": "Some Android launchers drop the app shortcut from the home screen when the icon changes. The app stays in the app drawer and the shortcut can be placed again from there.",
+  "occasionRamadan": "Ramadan",
+  "occasionEid": "Eid",
+  "occasionHijriNewYear": "Hijri new year",
+  "occasionSchoolStart": "Start of school year",
+  "occasionNationalDay": "National Day"
 }

@@ -236,6 +236,46 @@ workflows:
 
           echo "إعداد الإشعارات سليم في هذه النسخة."
 
+
+      # أيقونات المناسبات على iOS ليست في Info.plist بل في كتالوج الأصول،
+      # ومفتاحُها إعدادُ بناءٍ واحد: ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES.
+      # و`xcode-project use-targets` و`update-build-settings` أعلاه يعيدان
+      # كتابة إعدادات البناء -- وقد أسقطا CODE_SIGN_ENTITLEMENTS من قبل. فإن
+      # أسقطا هذا أيضًا مرّ البناءُ بكل فحصٍ سابق، ثم ردّ النظامُ كلَّ نداء
+      # setAlternateIconName وقت التشغيل بلا أثرٍ يُرى: التطبيق يعمل،
+      # والأيقونة لا تتبدّل أبدًا، ولا شيء في السجلّ يقول لماذا.
+      # فيُقرأ ما في الحزمة المبنيّة نفسها، لا ما في المشروع.
+      - name: Verify alternate app icons are in the bundle
+        script: |
+          set -e
+          IPA=$(find build/ios/ipa -name '*.ipa' | head -1)
+          [ -n "$IPA" ] || { echo "!! لم يُعثر على ملف IPA"; exit 1; }
+          rm -rf /tmp/icon_check && mkdir -p /tmp/icon_check
+          unzip -q "$IPA" -d /tmp/icon_check
+          APP=$(find /tmp/icon_check/Payload -maxdepth 1 -name '*.app' | head -1)
+          [ -n "$APP" ] || { echo "!! لم يُعثر على .app داخل الـ IPA"; exit 1; }
+
+          ALT=$(/usr/libexec/PlistBuddy -c                 "Print :CFBundleIcons:CFBundleAlternateIcons"                 "$APP/Info.plist" 2>/dev/null || true)
+          if [ -z "$ALT" ]; then
+            echo "!! الحزمة بلا CFBundleAlternateIcons — أيقونات المناسبات لن تعمل."
+            echo "   أعد ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES و"
+            echo "   ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS إلى"
+            echo "   ios/Runner.xcodeproj/project.pbxproj في إعدادات البناء الثلاثة."
+            exit 1
+          fi
+
+          MISSING=""
+          for NAME in AppIconHijriNewYear AppIconRamadan AppIconEid                         AppIconSchoolStart AppIconNationalDay; do
+            echo "$ALT" | grep -q "$NAME" || MISSING="$MISSING $NAME"
+          done
+          if [ -n "$MISSING" ]; then
+            echo "!! أيقوناتٌ بديلة ناقصة من الحزمة:$MISSING"
+            echo "   راجع قائمة ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES"
+            echo "   وأسماء مجموعات .appiconset في Assets.xcassets."
+            exit 1
+          fi
+          echo "✓ الأيقونات البديلة الخمس داخل الحزمة"
+
     artifacts:
       - build/ios/ipa/*.ipa
 

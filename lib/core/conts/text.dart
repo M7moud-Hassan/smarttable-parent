@@ -491,4 +491,21 @@ class AppText {
   static String get removeChildOnlyChildWarning => 'removeChildOnlyChildWarning'.tr();
   static String get removeChildFooterHint => 'removeChildFooterHint'.tr();
   static String get removeChildEmpty => 'removeChildEmpty'.tr();
+
+  // أيقونة المناسبات — مفتاحها في «إعدادات التنبيهات».
+  static String get occasionIcon => 'occasionIcon'.tr();
+  static String get occasionIconHint => 'occasionIconHint'.tr();
+  static String get occasionIconNudgeHint =>
+      'occasionIconNudgeHint'.tr();
+  static String get occasionIconNow => 'occasionIconNow'.tr();
+  static String get occasionIconNone => 'occasionIconNone'.tr();
+  static String get occasionIconDefault => 'occasionIconDefault'.tr();
+  static String get occasionIconFailed => 'occasionIconFailed'.tr();
+  static String get occasionIconIosNote => 'occasionIconIosNote'.tr();
+  static String get occasionIconAndroidNote => 'occasionIconAndroidNote'.tr();
+  static String get occasionRamadan => 'occasionRamadan'.tr();
+  static String get occasionEid => 'occasionEid'.tr();
+  static String get occasionHijriNewYear => 'occasionHijriNewYear'.tr();
+  static String get occasionSchoolStart => 'occasionSchoolStart'.tr();
+  static String get occasionNationalDay => 'occasionNationalDay'.tr();
 }
